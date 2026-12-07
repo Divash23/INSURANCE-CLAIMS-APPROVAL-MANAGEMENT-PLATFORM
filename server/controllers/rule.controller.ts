@@ -72,7 +72,9 @@ export async function deleteRule(req: Request, res: Response) {
 export async function testRules(req: Request, res: Response) {
   const organizationId = tenantId(req);
   const body = req.body as z.infer<typeof testRulesBody>;
-  const rules = await Rule.find({ organizationId, isActive: true }).lean();
+  const filter: Record<string, unknown> = { organizationId, isActive: true };
+  if (body.productId) filter.$or = [{ productIds: { $size: 0 } }, { productIds: body.productId }];
+  const rules = await Rule.find(filter).lean();
   const definitions: BusinessRuleDefinition[] = rules.map((r) => ({ id: String(r._id), name: r.name, condition: r.condition as ConditionGroup, actions: r.actions as BusinessRuleDefinition["actions"], order: r.order, stopProcessing: r.stopProcessing }));
   return ok(res, evaluateRules(definitions, { amount: body.amount, insuranceType: body.insuranceType, productCode: body.productCode, priority: "normal", data: body.data, flags: {} }));
 }

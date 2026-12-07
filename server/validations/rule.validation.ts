@@ -22,5 +22,7 @@ export const testRulesBody = z.object({
   amount: z.number().min(0),
   insuranceType: z.enum(INSURANCE_TYPES),
   productCode: z.string().max(20).default(""),
+  /** When given, only rules scoped to this product (or to all products) run — same as on submit. */
+  productId: objectId.optional(),
   data: z.record(z.string(), z.unknown()).default({}),
 });
