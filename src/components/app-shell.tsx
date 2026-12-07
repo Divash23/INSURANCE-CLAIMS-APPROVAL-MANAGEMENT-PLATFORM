@@ -50,6 +50,7 @@ const NAV: NavSection[] = [
       { href: "/claims?mine=true", label: "My queue", icon: Inbox, roles: ["claims_officer", "reviewer", "org_admin"] },
       { href: "/claims", label: "Claims", icon: ClipboardList, roles: ["org_admin", "claims_officer", "reviewer", "customer"] },
       { href: "/policies", label: "My policies", icon: ShieldCheck, roles: ["customer"] },
+      { href: "/policies", label: "Policies", icon: ShieldCheck, roles: ["org_admin"] },
       { href: "/notifications", label: "Notifications", icon: Bell, roles: ["super_admin", "org_admin", "claims_officer", "reviewer", "customer"] },
     ],
   },

@@ -9,6 +9,7 @@ export interface PolicyRow {
   endDate: string;
   status: "active" | "expired" | "cancelled";
   productId: { _id: string; name: string; code: string; type: InsuranceType; coverageLimit: number; isActive: boolean } | null;
+  customerId: { _id: string; name: string; email: string } | null;
 }
 
 /** Mirrors the server's createDraft checks so we can explain up front why a claim cannot be filed. */

@@ -8,11 +8,12 @@ import { Alert, Badge, Card, EmptyState, LoadingBlock, PageHeader, Pagination } 
 import { api, errorText } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { date, money, titleCase } from "@/lib/format";
+import { AdminPolicies } from "@/components/admin/policy-admin";
 import { claimBlocker, type PolicyRow } from "./policy";
 
 const STATUS_TONE = { active: "success", expired: "neutral", cancelled: "danger" } as const;
 
-export default function PoliciesPage() {
+function CustomerPolicies() {
   const { user } = useAuth();
   const currency = user?.organization?.currency ?? "INR";
   const [page, setPage] = useState(1);
@@ -116,4 +117,10 @@ export default function PoliciesPage() {
       )}
     </div>
   );
+}
+
+export default function PoliciesPage() {
+  const { user } = useAuth();
+  if (!user) return null;
+  return user.role === "customer" ? <CustomerPolicies /> : <AdminPolicies />;
 }
