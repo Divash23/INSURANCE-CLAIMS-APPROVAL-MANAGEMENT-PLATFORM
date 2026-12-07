@@ -18,7 +18,7 @@ import { env } from "../config/env";
 import { authenticate, requirePermission as can } from "../middlewares/auth.middleware";
 import { documentUpload } from "../middlewares/upload.middleware";
 import { validate } from "../middlewares/validate.middleware";
-import { loginBody } from "../validations/auth.validation";
+import { loginBody, registerBody } from "../validations/auth.validation";
 import * as cv from "../validations/claim.validation";
 import { idParams } from "../validations/common.validation";
 import * as dv from "../validations/document.validation";
@@ -45,6 +45,8 @@ apiRouter.get("/health", (_req, res) => {
 
 // ---- Auth ----
 apiRouter.post("/auth/login", loginLimiter, validate({ body: loginBody }), auth.login);
+apiRouter.get("/auth/organizations", auth.registrationOrganizations);
+apiRouter.post("/auth/register", loginLimiter, validate({ body: registerBody }), auth.register);
 apiRouter.post("/auth/logout", auth.logout);
 apiRouter.get("/auth/me", authenticate, auth.me);
 
