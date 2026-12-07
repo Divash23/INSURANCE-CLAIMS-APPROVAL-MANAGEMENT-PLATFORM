@@ -46,7 +46,6 @@ apiRouter.get("/health", (_req, res) => {
 // ---- Auth ----
 apiRouter.post("/auth/login", loginLimiter, validate({ body: loginBody }), auth.login);
 apiRouter.post("/auth/logout", auth.logout);
-apiRouter.get("/auth/demo-accounts", auth.demoAccounts);
 apiRouter.get("/auth/me", authenticate, auth.me);
 
 // Everything below requires a signed-in user

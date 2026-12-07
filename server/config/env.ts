@@ -19,8 +19,6 @@ export const env = {
   uploadDir: process.env.UPLOAD_DIR ?? "./uploads",
   maxUploadMb: Number(process.env.MAX_UPLOAD_MB ?? 10),
   slaScanIntervalMs: Number(process.env.SLA_SCAN_INTERVAL_MS ?? 60000),
-  /** Exposes the one-click demo logins on the sign-in page. Turn off for anything real. */
-  demoMode: process.env.DEMO_MODE !== "false",
   /** Secure cookies need HTTPS; local Docker runs on plain http://localhost. */
   cookieSecure: process.env.COOKIE_SECURE === "true",
 };

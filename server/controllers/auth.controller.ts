@@ -54,15 +54,3 @@ export async function me(req: Request, res: Response) {
   return ok(res, await profile(authUser(req).id));
 }
 
-/** Demo helper for the login screen (fake seed data only). Disabled with DEMO_MODE=false. */
-export async function demoAccounts(_req: Request, res: Response) {
-  if (!env.demoMode) return ok(res, []);
-  const users = await User.aggregate([
-    { $sort: { createdAt: 1 } },
-    { $group: { _id: { org: "$organizationId", role: "$role" }, email: { $first: "$email" }, name: { $first: "$name" } } },
-    { $lookup: { from: "organizations", localField: "_id.org", foreignField: "_id", as: "org" } },
-    { $project: { _id: 0, role: "$_id.role", email: 1, name: 1, organization: { $ifNull: [{ $first: "$org.name" }, "Platform"] } } },
-    { $sort: { organization: 1, role: 1 } },
-  ]);
-  return ok(res, users);
-}
