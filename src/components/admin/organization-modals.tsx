@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { Alert, Button, Checkbox, Field, Input, Modal } from "@/components/ui";
+import { Alert, Button, Checkbox, Field, Input, Modal, PasswordInput } from "@/components/ui";
 import { api, errorText } from "@/lib/api";
 
 export interface OrganizationRow {
@@ -136,7 +136,7 @@ export function CreateOrganizationModal({ open, onClose, onCreated }: { open: bo
             </Field>
           </div>
           <Field label="Temporary password" required htmlFor={`${id}-apw`} error={show("adminPassword")} hint="Min. 8 characters">
-            <Input id={`${id}-apw`} type="password" autoComplete="new-password" value={form.adminPassword} invalid={Boolean(show("adminPassword"))} onChange={(e) => set("adminPassword", e.target.value)} />
+            <PasswordInput id={`${id}-apw`} autoComplete="new-password" value={form.adminPassword} invalid={Boolean(show("adminPassword"))} onChange={(e) => set("adminPassword", e.target.value)} />
           </Field>
         </fieldset>
       </form>

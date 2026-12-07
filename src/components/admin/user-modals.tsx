@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import type { Role } from "@shared/types";
-import { Alert, Button, Checkbox, Field, Input, Modal, Select } from "@/components/ui";
+import { Alert, Button, Checkbox, Field, Input, Modal, PasswordInput, Select } from "@/components/ui";
 import { api, errorText } from "@/lib/api";
 import { ROLE_LABELS } from "@/lib/format";
 
@@ -130,7 +130,7 @@ export function CreateUserModal({ open, onClose, onCreated, orgs, isSuperAdmin }
             <RoleSelect id={`${id}-role`} value={form.role} onChange={(r) => set("role", r)} />
           </Field>
           <Field label="Temporary password" required htmlFor={`${id}-pw`} error={show("password")} hint="Min. 8 characters — share it securely">
-            <Input id={`${id}-pw`} type="password" autoComplete="new-password" value={form.password} invalid={Boolean(show("password"))} onChange={(e) => set("password", e.target.value)} />
+            <PasswordInput id={`${id}-pw`} autoComplete="new-password" value={form.password} invalid={Boolean(show("password"))} onChange={(e) => set("password", e.target.value)} />
           </Field>
           <Field label="Job title" htmlFor={`${id}-title`}>
             <Input id={`${id}-title`} value={form.title} maxLength={100} onChange={(e) => set("title", e.target.value)} />
@@ -217,7 +217,7 @@ export function EditUserModal({ user, onClose, onSaved, isSelf }: { user: UserRo
             </Field>
           </div>
           <Field label="Reset password" htmlFor={`${id}-pw`} error={pwError} hint="Leave blank to keep the current password">
-            <Input id={`${id}-pw`} type="password" autoComplete="new-password" value={form.password} invalid={Boolean(pwError)} onChange={(e) => set("password", e.target.value)} />
+            <PasswordInput id={`${id}-pw`} autoComplete="new-password" value={form.password} invalid={Boolean(pwError)} onChange={(e) => set("password", e.target.value)} />
           </Field>
           <Checkbox label={isSelf ? "Active (you can't deactivate yourself)" : "Active — can sign in"} checked={form.isActive} disabled={isSelf} onChange={(v) => set("isActive", v)} />
         </form>

@@ -1,7 +1,7 @@
 "use client";
 
-import { forwardRef, useEffect } from "react";
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Inbox, Loader2, X } from "lucide-react";
+import { forwardRef, useEffect, useState } from "react";
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Eye, EyeOff, Inbox, Loader2, X } from "lucide-react";
 import type { ClaimStatus, Pagination as PaginationInfo } from "@shared/types";
 import { STATUS_LABELS, titleCase } from "@/lib/format";
 import { DateInput } from "./date-picker";
@@ -52,6 +52,30 @@ export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTML
 ) {
   if (props.type === "date") return <DateInput className={className} invalid={invalid} {...props} />;
   return <input ref={ref} className={cn(controlClasses(className), invalid && "border-danger", className)} {...props} />;
+});
+
+/** Password field with a show/hide toggle. */
+export const PasswordInput = forwardRef<HTMLInputElement, Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> & { invalid?: boolean }>(function PasswordInput(
+  { className, invalid, ...props },
+  ref,
+) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <div className="relative">
+      {/* Horizontal padding is set here (room for the toggle), so the shared default is skipped */}
+      <input ref={ref} type={visible ? "text" : "password"} className={cn(controlClasses(`${className ?? ""} px-`), "pl-3 pr-10", invalid && "border-danger", className)} {...props} />
+      <button
+        type="button"
+        onClick={() => setVisible((v) => !v)}
+        aria-label={visible ? "Hide password" : "Show password"}
+        aria-pressed={visible}
+        title={visible ? "Hide password" : "Show password"}
+        className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-lg text-muted transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+      >
+        {visible ? <EyeOff aria-hidden className="h-4 w-4" /> : <Eye aria-hidden className="h-4 w-4" />}
+      </button>
+    </div>
+  );
 });
 
 export const Textarea = forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement> & { invalid?: boolean }>(
