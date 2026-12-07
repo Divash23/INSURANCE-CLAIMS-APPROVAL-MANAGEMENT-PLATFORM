@@ -25,7 +25,7 @@ import * as dv from "../validations/document.validation";
 import * as fv from "../validations/form.validation";
 import * as iv from "../validations/insight.validation";
 import * as ov from "../validations/organization.validation";
-import { pageQuerySchema } from "../validations/policy.validation";
+import { issuePolicyBody, pageQuerySchema } from "../validations/policy.validation";
 import * as pv from "../validations/product.validation";
 import * as rv from "../validations/rule.validation";
 import * as uv from "../validations/user.validation";
@@ -71,6 +71,7 @@ apiRouter.post("/products", can("products:manage"), validate({ body: pv.createPr
 apiRouter.patch("/products/:id", can("products:manage"), validate({ params: idParams, body: pv.updateProductBody }), products.updateProduct);
 
 apiRouter.get("/policies", can("policies:read"), validate({ query: pageQuerySchema }), policies.listPolicies);
+apiRouter.post("/policies", can("policies:manage"), validate({ body: issuePolicyBody }), policies.issuePolicy);
 
 // ---- Dynamic forms (draft + immutable versions) ----
 apiRouter.get("/forms", can("forms:read"), validate({ query: fv.listFormsQuery }), forms.listForms);

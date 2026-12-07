@@ -9,7 +9,7 @@ type Id = Types.ObjectId | string;
 
 interface NotifyInput {
   organizationId: Id;
-  type: "claim_assigned" | "claim_approved" | "claim_rejected" | "info_requested" | "claim_escalated" | "claim_submitted" | "document_reviewed" | "info_provided";
+  type: "claim_assigned" | "claim_approved" | "claim_rejected" | "info_requested" | "claim_escalated" | "claim_submitted" | "document_reviewed" | "info_provided" | "policy_issued";
   title: string;
   message: string;
   claimId?: Id;

@@ -11,7 +11,7 @@ export interface FieldChange {
 interface AuditEntry {
   organizationId: Types.ObjectId | string | null;
   actor: AuthUser | null;
-  entityType: "claim" | "form" | "workflow" | "product" | "rule" | "user" | "document" | "organization" | "webhook";
+  entityType: "claim" | "form" | "workflow" | "product" | "policy" | "rule" | "user" | "document" | "organization" | "webhook";
   entityId: Types.ObjectId | string;
   claimId?: Types.ObjectId | string | null;
   action: string;

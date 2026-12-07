@@ -16,6 +16,7 @@ export const PERMISSIONS = {
   "workflows:manage": ["org_admin"],
   "rules:manage": ["org_admin"],
   "policies:read": ["org_admin", "claims_officer", "reviewer", "customer"],
+  "policies:manage": ["org_admin"],
   "claims:create": ["customer"],
   "claims:read": ["org_admin", "claims_officer", "reviewer", "customer"],
   "claims:process": ["org_admin", "claims_officer", "reviewer"],
