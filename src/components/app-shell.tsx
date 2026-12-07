@@ -230,10 +230,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </Link>
         {user.role !== "super_admin" && <ClaimSearch />}
         <div className="ml-auto flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full bg-warning-soft px-2.5 py-1 text-xs font-medium text-warning ring-1 ring-inset ring-warning/25 sm:inline-flex" title="All organizations, people and claims are fictional">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current" />
-            Demo data
-          </span>
           <NotificationBell />
         </div>
       </header>
