@@ -87,6 +87,8 @@ Password for every account: `Password@123`
 
 The other organizations follow the same pattern: `admin1@kestrel.test`, `officer1@meridian.test`, `customer1@kestrel.test` and so on.
 
+New customers can also register with **Create an account** on the sign-in page. Staff accounts are created by an Organization Admin under **Users**.
+
 ## Architecture overview
 
 ```
@@ -136,6 +138,7 @@ Main models: `Organization`, `User`, `Product`, `Policy`, `Form` + `FormVersion`
 - **No code execution in rules.** Conditions are stored as `{ field, operator, value }` objects and formulas go through a small parser that only allows numbers, field references, `+ - * /` and a few functions. There is no `eval`. Because references are known, circular dependencies between calculated fields can be detected before publishing.
 - **Immutable versions.** Published form and workflow versions are separate documents that are never updated. Claims point to the version id instead of copying the definition.
 - **404 for other organizations' data** instead of 403, so the API does not reveal that a record exists.
+- **Sign-up is for customers only.** Anyone can register as a customer of an active insurer, but the role is never taken from the request, so nobody can make themselves an officer or reviewer.
 - **JWT in an httpOnly cookie,** so the token is not readable from JavaScript. The user is reloaded on each request, so a deactivated user is locked out immediately.
 - **Zod for request validation,** because the same schemas give TypeScript types.
 - **Optimistic concurrency on claims,** so two reviewers acting at the same time cannot overwrite each other.
