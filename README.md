@@ -19,6 +19,8 @@ docker compose up -d --build          # MongoDB + app on http://localhost:3000
 docker compose exec app npm run seed  # demo data
 ```
 
+Ports 3000 or 27017 already in use? Run `APP_PORT=4100 MONGO_PORT=27018 docker compose up -d --build` and open http://localhost:4100.
+
 ### Option B — Local Node (needs Node 20+ and a MongoDB on localhost:27017)
 
 ```bash
@@ -42,6 +44,8 @@ npm run typecheck
 ## Test logins
 
 Password for **every** account: `Password@123`. The sign-in page also lists them as one-click buttons.
+
+A step-by-step demo path through every requirement (about 8 minutes) is in [docs/DEMO-WALKTHROUGH.md](docs/DEMO-WALKTHROUGH.md).
 
 | Role | Aarohan General Insurance | Meridian Cover Ltd | Kestrel Mutual |
 |---|---|---|---|
@@ -84,7 +88,7 @@ Seed contents: 3 organizations, 28 users (all 5 roles), 7 products, 10 forms (in
 | **Bonus:** reusable form templates | ✅ | `isTemplate` forms, "create from template" |
 | **Bonus:** PDF claim export | ✅ | `GET /api/claims/:id/export.pdf` |
 | **Bonus:** CI/CD | ✅ CI | `.github/workflows/ci.yml` (typecheck, tests, build, docker build) |
-| Responsive UI, light + dark theme, accessible charts | ✅ | design tokens in `src/app/globals.css`, shared kit in `src/components/ui`, app shell in `src/components/app-shell.tsx` |
+| Responsive UI, light + dark theme, accessible charts, custom date picker and dropdowns, skeleton loading | ✅ | design tokens in `src/app/globals.css`, shared kit in `src/components/ui`, app shell in `src/components/app-shell.tsx` |
 
 ---
 

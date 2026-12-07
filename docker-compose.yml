@@ -1,12 +1,14 @@
-# Local development stack: MongoDB + the app (API and UI on http://localhost:3000)
+# Local stack: MongoDB + the app (API and UI on http://localhost:3000)
 #   docker compose up -d --build
 #   docker compose exec app npm run seed
+# Ports already taken on your machine? Pick others, e.g.:
+#   APP_PORT=4100 MONGO_PORT=27018 docker compose up -d --build   -> http://localhost:4100
 services:
   mongo:
     image: mongo:7
     restart: unless-stopped
     ports:
-      - "27017:27017"
+      - "${MONGO_PORT:-27017}:27017"
     volumes:
       - mongo-data:/data/db
     healthcheck:
@@ -28,7 +30,7 @@ services:
       # Override in a real environment; .env.example only holds placeholders
       JWT_SECRET: ${JWT_SECRET:-local-docker-secret-change-me}
     ports:
-      - "3000:3000"
+      - "${APP_PORT:-3000}:3000"
     volumes:
       - uploads:/app/uploads
 
