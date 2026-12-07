@@ -41,7 +41,7 @@ export async function login(req: Request, res: Response) {
   await user.save();
 
   const token = signToken(String(user._id));
-  res.cookie(AUTH_COOKIE, token, { httpOnly: true, sameSite: "lax", secure: env.isProd, maxAge: 8 * 60 * 60 * 1000 });
+  res.cookie(AUTH_COOKIE, token, { httpOnly: true, sameSite: "lax", secure: env.cookieSecure, maxAge: 8 * 60 * 60 * 1000 });
   return ok(res, { token, user: await profile(String(user._id)) }, "Signed in");
 }
 
@@ -54,9 +54,9 @@ export async function me(req: Request, res: Response) {
   return ok(res, await profile(authUser(req).id));
 }
 
-/** Demo helper for the login screen (fake seed data only). Disabled in production. */
+/** Demo helper for the login screen (fake seed data only). Disabled with DEMO_MODE=false. */
 export async function demoAccounts(_req: Request, res: Response) {
-  if (env.isProd) return ok(res, []);
+  if (!env.demoMode) return ok(res, []);
   const users = await User.aggregate([
     { $sort: { createdAt: 1 } },
     { $group: { _id: { org: "$organizationId", role: "$role" }, email: { $first: "$email" }, name: { $first: "$name" } } },

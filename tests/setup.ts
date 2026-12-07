@@ -5,7 +5,6 @@ import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import { afterAll, afterEach, beforeAll } from "vitest";
 
-process.env.NODE_ENV = "test";
 process.env.JWT_SECRET = "test-secret";
 process.env.UPLOAD_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "claimflow-uploads-"));
 

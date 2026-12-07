@@ -1,0 +1,37 @@
+# Local development stack: MongoDB + the app (API and UI on http://localhost:3000)
+#   docker compose up -d --build
+#   docker compose exec app npm run seed
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    env_file:
+      - .env.example
+    environment:
+      MONGO_URI: mongodb://mongo:27017/claimflow
+      # Override in a real environment; .env.example only holds placeholders
+      JWT_SECRET: ${JWT_SECRET:-local-docker-secret-change-me}
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  mongo-data:
+  uploads:
