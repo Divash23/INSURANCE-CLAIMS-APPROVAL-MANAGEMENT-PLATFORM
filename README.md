@@ -131,21 +131,24 @@ Main models: `Organization`, `User`, `Product`, `Policy`, `Form` + `FormVersion`
 - **Workflows:** a workflow is a list of stages, each with an assigned role, optional entry condition (for example amount or insurance type), auto-reject rule, number of required approvals and SLA with escalation.
 - **Versioning:** admins edit a draft. Publishing creates a new immutable version. A claim stores the form version when the draft is created and the workflow version when it is submitted, so existing claims keep their versions and new claims use the latest.
 
-## Technical decisions
+## Decisions
 
-- **One app for UI and API.** Express serves the API and the Next.js pages on the same port, so there is no CORS setup and only one thing to run and deploy.
-- **Shared validation engine.** The browser and the server use the same code to validate a form, so the two can never disagree. The server result is the one that counts.
-- **No code execution in rules.** Conditions are stored as `{ field, operator, value }` objects and formulas go through a small parser that only allows numbers, field references, `+ - * /` and a few functions. There is no `eval`. Because references are known, circular dependencies between calculated fields can be detected before publishing.
-- **Immutable versions.** Published form and workflow versions are separate documents that are never updated. Claims point to the version id instead of copying the definition.
-- **404 for other organizations' data** instead of 403, so the API does not reveal that a record exists.
-- **Sign-up is for customers only.** Anyone can register as a customer of an active insurer, but the role is never taken from the request, so nobody can make themselves an officer or reviewer.
-- **JWT in an httpOnly cookie,** so the token is not readable from JavaScript. The user is reloaded on each request, so a deactivated user is locked out immediately.
-- **Zod for request validation,** because the same schemas give TypeScript types.
-- **Optimistic concurrency on claims,** so two reviewers acting at the same time cannot overwrite each other.
-- **Parallel approvals** need a set number of different users with the stage's role.
-- **SLA escalation** runs as a background job that moves overdue stages to the configured role and raises priority.
-- **Simplifications:**
-  - Webhooks are simulated: payloads are signed and stored, but not sent.
-  - Files are stored on local disk behind an authorized download route.
-  - Notifications are polled every 30 seconds.
-  - There is no password reset or email sending.
+### What I chose
+
+- **One app for UI and API.** Express serves the REST API and the Next.js (React) pages on the same port, so there is no CORS setup and only one thing to run and deploy.
+- **One validation engine for browser and server.** The form, workflow and rule engines in `shared/` run in both places, so they can never disagree. The server result is the one that counts.
+- **Rules as data, not code.** Conditions are stored as `{ field, operator, value }` objects, and formulas go through a small parser that only allows numbers, field references, `+ - * /` and a few functions. There is no `eval`, and circular formulas are caught before publishing.
+- **Immutable versions.** Publishing creates a new version document that is never updated. A claim stores the id of the form version and workflow version it uses.
+- **Strict organization isolation.** The organization id always comes from the signed-in user, never from the request. Another organization's record returns 404 instead of 403, so the API does not reveal that it exists.
+- **JWT in an httpOnly cookie,** so JavaScript cannot read the token. The user is reloaded on every request, so a deactivated user is locked out at once.
+- **Zod for request validation,** because the same schemas also give TypeScript types.
+- **Optimistic locking on claims,** so two reviewers acting at the same time cannot overwrite each other.
+- **Customer-only sign-up.** Staff accounts are created by an admin, so nobody can make themselves an officer or reviewer.
+- **No Redux or React Query.** Each page loads its data from the API through a small fetch helper, and the only shared state is the signed-in user (React context). A global store would add code without solving a real problem here.
+
+### What I skipped and why
+
+- **Sending webhooks and emails.** Third-party integrations could be simulated, so webhook payloads are signed and stored but not sent, and there is no email sending or password reset.
+- **Cloud file storage.** No paid cloud services were needed, so files are kept on local disk behind a download route that checks permissions.
+- **Real-time updates.** Notifications are fetched every 30 seconds instead of over WebSockets. This is simpler and enough for this volume.
+- **Buying a policy online.** The task is about claims, so an Organization Admin issues policies to customers instead of building a sales and payment flow.
