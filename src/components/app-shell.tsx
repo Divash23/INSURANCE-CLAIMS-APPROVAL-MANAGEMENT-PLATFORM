@@ -27,7 +27,7 @@ import {
 import type { Role } from "@shared/types";
 import { useAuth } from "@/lib/auth";
 import { ROLE_LABELS } from "@/lib/format";
-import { cn, LoadingBlock } from "./ui";
+import { cn, ShellSkeleton } from "./ui";
 import { NotificationBell } from "./notification-bell";
 
 interface NavItem {
@@ -169,7 +169,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => setMobileOpen(false), [pathname]);
 
-  if (loading || !user) return <LoadingBlock label="Checking your session…" />;
+  if (loading || !user) return <ShellSkeleton />;
 
   const sidebar = (
     <div className="flex h-full flex-col">

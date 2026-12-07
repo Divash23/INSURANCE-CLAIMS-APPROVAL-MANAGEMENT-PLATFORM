@@ -92,7 +92,7 @@ export function ListCard({
           </Button>
         </div>
       ) : loading ? (
-        <LoadingBlock />
+        <LoadingBlock variant="table" />
       ) : (
         children
       )}

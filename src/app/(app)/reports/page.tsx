@@ -55,7 +55,7 @@ export default function ReportsPage() {
       )}
 
       {!data && loading ? (
-        <LoadingBlock label="Building reports…" />
+        <LoadingBlock label="Building reports…" variant="charts" />
       ) : data ? (
         <div className={loading ? "space-y-6 opacity-60 transition-opacity" : "space-y-6 transition-opacity"} aria-busy={loading}>
           <VolumeChart rows={data.volume} groupBy={groupBy} />

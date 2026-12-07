@@ -21,7 +21,7 @@ const ASC_FIRST: SortField[] = ["claimNumber", "customerName", "currentStage.due
 
 export default function ClaimsPage() {
   return (
-    <Suspense fallback={<LoadingBlock label="Loading claims…" />}>
+    <Suspense fallback={<LoadingBlock label="Loading claims…" variant="table" rows={8} />}>
       <ClaimsPageBody />
     </Suspense>
   );
@@ -133,7 +133,7 @@ function ClaimsPageBody() {
 
       <Card className="min-w-0">
         {!data && loading ? (
-          <LoadingBlock label="Loading claims…" />
+          <LoadingBlock label="Loading claims…" variant="table" rows={8} />
         ) : rows.length === 0 && !error ? (
           anyFilter ? (
             <EmptyState

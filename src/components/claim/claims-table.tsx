@@ -19,12 +19,12 @@ function SortHeader({ field, label, sort, onSort, align = "left" }: { field: Sor
     <th
       scope="col"
       aria-sort={active ? (sort.sortOrder === "asc" ? "ascending" : "descending") : "none"}
-      className={cn("whitespace-nowrap border-b border-border px-4 py-2.5 text-xs font-medium uppercase tracking-wide text-muted", align === "right" && "text-right")}
+      className={cn("whitespace-nowrap border-b border-border px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted", align === "right" && "text-right")}
     >
       <button
         type="button"
         onClick={() => onSort(field)}
-        className={cn("inline-flex items-center gap-1 rounded uppercase tracking-wide hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]", active && "text-text")}
+        className={cn("inline-flex items-center gap-1 rounded uppercase tracking-[0.06em] hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]", active && "text-text")}
       >
         {label}
         <Icon className={cn("h-3 w-3", !active && "opacity-40")} aria-hidden />
@@ -35,7 +35,7 @@ function SortHeader({ field, label, sort, onSort, align = "left" }: { field: Sor
 
 function PlainHeader({ children, className }: { children?: React.ReactNode; className?: string }) {
   return (
-    <th scope="col" className={cn("whitespace-nowrap border-b border-border px-4 py-2.5 text-xs font-medium uppercase tracking-wide text-muted", className)}>
+    <th scope="col" className={cn("whitespace-nowrap border-b border-border px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted", className)}>
       {children}
     </th>
   );
@@ -74,7 +74,7 @@ export function ClaimsTable({ rows, sort, onSort, isCustomer }: { rows: ClaimLis
         <tr>
           <SortHeader field="claimNumber" label="Claim #" sort={sort} onSort={onSort} />
           {!isCustomer && <SortHeader field="customerName" label="Customer" sort={sort} onSort={onSort} />}
-          <PlainHeader>Product</PlainHeader>
+          <PlainHeader className={isCustomer ? undefined : "hidden 2xl:table-cell"}>Product</PlainHeader>
           <SortHeader field="amountRequested" label="Amount" sort={sort} onSort={onSort} align="right" />
           <SortHeader field="status" label="Status" sort={sort} onSort={onSort} />
           {isCustomer ? <PlainHeader>Progress</PlainHeader> : <SortHeader field="currentStage.dueAt" label="Stage / due" sort={sort} onSort={onSort} />}
@@ -97,6 +97,7 @@ export function ClaimsTable({ rows, sort, onSort, isCustomer }: { rows: ClaimLis
                   {c.claimNumber}
                 </Link>
                 {c.title && <p className="max-w-48 truncate text-xs text-muted">{c.title}</p>}
+                {!isCustomer && c.product?.type && <p className="text-xs text-muted 2xl:hidden">{titleCase(c.product.type)}</p>}
               </Td>
               {!isCustomer && (
                 <Td className="whitespace-nowrap">
@@ -104,7 +105,7 @@ export function ClaimsTable({ rows, sort, onSort, isCustomer }: { rows: ClaimLis
                   <p className="text-xs text-muted">{c.policyNumber}</p>
                 </Td>
               )}
-              <Td className="whitespace-nowrap">
+              <Td className={cn("whitespace-nowrap", !isCustomer && "hidden 2xl:table-cell")}>
                 {c.product?.name ?? "—"}
                 {c.product?.type && <p className="text-xs text-muted">{titleCase(c.product.type)}</p>}
               </Td>

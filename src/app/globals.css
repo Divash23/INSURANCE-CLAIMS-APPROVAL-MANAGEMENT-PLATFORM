@@ -189,15 +189,6 @@ table {
   font-variant-numeric: tabular-nums;
 }
 
-/* Native select with a drawn chevron so it matches inputs across browsers. */
-.select-chevron {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237b879b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.6rem center;
-  background-size: 1rem;
-}
-
 /* One authored motion: overlays settle in with an exponential ease-out. */
 @keyframes pop-in {
   from {
@@ -226,6 +217,31 @@ table {
 @media (prefers-reduced-motion: reduce) {
   .animate-pop-in,
   .animate-fade-in {
+    animation: none;
+  }
+}
+
+/* Skeleton placeholders: a soft sheen that sweeps across, theme-aware. */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    color-mix(in oklab, var(--surface-2) 55%, var(--border)) 45%,
+    var(--surface-2) 90%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-sheen 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-sheen {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
     animation: none;
   }
 }

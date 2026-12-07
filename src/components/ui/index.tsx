@@ -4,10 +4,13 @@ import { forwardRef, useEffect } from "react";
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Inbox, Loader2, X } from "lucide-react";
 import type { ClaimStatus, Pagination as PaginationInfo } from "@shared/types";
 import { STATUS_LABELS, titleCase } from "@/lib/format";
+import { DateInput } from "./date-picker";
+import { cn, controlClasses } from "./utils";
 
-export function cn(...classes: Array<string | false | null | undefined>): string {
-  return classes.filter(Boolean).join(" ");
-}
+export { cn } from "./utils";
+export { Select, type SelectProps } from "./select";
+export { DatePicker } from "./date-picker";
+export { LoadingBlock, ShellSkeleton, Skeleton, type LoadingVariant } from "./skeleton";
 
 // ---------- Button ----------
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "success";
@@ -42,32 +45,18 @@ export const Button = forwardRef<
 });
 
 // ---------- Form controls ----------
-/** Controls fill their container unless the caller sets a width (e.g. `w-auto` in a toolbar). */
-const width = (className?: string) => (/(^|\s)(\w+:)?w-/.test(className ?? "") ? "" : "w-full");
-
-const control =
-  "rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text shadow-xs transition-[border-color,box-shadow] duration-150 placeholder:text-muted/70 hover:border-border-strong focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-[var(--ring)] disabled:cursor-not-allowed disabled:bg-surface-2 disabled:opacity-70";
-
+/** Text-like input. `type="date"` renders the custom calendar picker with the same value/onChange contract. */
 export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }>(function Input(
   { className, invalid, ...props },
   ref,
 ) {
-  return <input ref={ref} className={cn(control, width(className), "h-9", invalid && "border-danger", className)} {...props} />;
+  if (props.type === "date") return <DateInput className={className} invalid={invalid} {...props} />;
+  return <input ref={ref} className={cn(controlClasses(className), invalid && "border-danger", className)} {...props} />;
 });
 
 export const Textarea = forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement> & { invalid?: boolean }>(
   function Textarea({ className, invalid, ...props }, ref) {
-    return <textarea ref={ref} className={cn(control, width(className), "min-h-20", invalid && "border-danger", className)} {...props} />;
-  },
-);
-
-export const Select = forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HTMLSelectElement> & { invalid?: boolean }>(
-  function Select({ className, invalid, children, ...props }, ref) {
-    return (
-      <select ref={ref} className={cn(control, width(className), "select-chevron h-9 pr-9", invalid && "border-danger", className)} {...props}>
-        {children}
-      </select>
-    );
+    return <textarea ref={ref} className={cn(controlClasses(className, ""), "min-h-20", invalid && "border-danger", className)} {...props} />;
   },
 );
 
@@ -182,14 +171,6 @@ export function PriorityBadge({ priority }: { priority: string }) {
 // ---------- Feedback ----------
 export function Spinner({ className }: { className?: string }) {
   return <Loader2 className={cn("h-5 w-5 animate-spin text-muted", className)} />;
-}
-
-export function LoadingBlock({ label = "Loading…" }: { label?: string }) {
-  return (
-    <div className="flex items-center justify-center gap-2 py-16 text-sm text-muted">
-      <Spinner /> {label}
-    </div>
-  );
 }
 
 export function EmptyState({

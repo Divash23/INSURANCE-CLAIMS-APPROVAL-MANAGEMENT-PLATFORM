@@ -19,7 +19,7 @@ export default function WorkflowBuilderPage() {
         <ArrowLeft className="h-4 w-4" /> All workflows
       </Link>
       {wf.loading && !wf.data ? (
-        <LoadingBlock label="Loading workflow…" />
+        <LoadingBlock label="Loading workflow…" variant="builder" />
       ) : wf.error || !wf.data ? (
         <div className="space-y-3">
           <Alert tone="danger" title="Could not load workflow">

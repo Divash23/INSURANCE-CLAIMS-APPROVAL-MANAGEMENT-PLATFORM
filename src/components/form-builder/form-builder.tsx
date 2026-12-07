@@ -145,7 +145,7 @@ export function FormBuilder({ formId }: { formId: string }) {
       />
     );
   }
-  if (!form) return <LoadingBlock label="Loading form…" />;
+  if (!form) return <LoadingBlock label="Loading form…" variant="builder" />;
 
   const unpublished = dirty || form.hasUnpublishedChanges;
 

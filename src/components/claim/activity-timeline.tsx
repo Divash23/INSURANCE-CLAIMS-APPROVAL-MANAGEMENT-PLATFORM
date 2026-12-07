@@ -50,7 +50,7 @@ export function ActivityTimeline({ claimId, refreshKey }: { claimId: string; ref
           </Alert>
         </div>
       ) : !data && loading ? (
-        <LoadingBlock label="Loading activity…" />
+        <LoadingBlock label="Loading activity…" rows={5} />
       ) : !data?.length ? (
         <EmptyState title="No activity yet" />
       ) : (

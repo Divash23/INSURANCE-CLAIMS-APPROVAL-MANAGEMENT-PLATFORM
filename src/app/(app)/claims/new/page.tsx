@@ -57,7 +57,7 @@ function NewClaim() {
     <div className="mx-auto max-w-3xl">
       <PageHeader title="File a new claim" description="Choose the policy this claim is for. You can save and come back any time before submitting." />
       {policies === null ? (
-        <LoadingBlock label="Loading your policies…" />
+        <LoadingBlock label="Loading your policies…" variant="list" rows={3} />
       ) : policies.length === 0 ? (
         <Card>
           <EmptyState
@@ -130,7 +130,7 @@ function NewClaim() {
 
 export default function NewClaimPage() {
   return (
-    <Suspense fallback={<LoadingBlock />}>
+    <Suspense fallback={<LoadingBlock variant="list" rows={3} />}>
       <NewClaim />
     </Suspense>
   );

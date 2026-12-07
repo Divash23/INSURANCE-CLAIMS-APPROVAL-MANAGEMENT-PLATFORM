@@ -15,7 +15,7 @@ export function VersionHistory({ workflowId, refreshKey }: { workflowId: string;
     <Card>
       <CardHeader title="Version history" description="Published versions are immutable. In-flight claims stay on the version they started with; new claims use the latest." />
       {versions.loading ? (
-        <LoadingBlock />
+        <LoadingBlock label="Loading versions…" rows={3} />
       ) : versions.error ? (
         <div className="p-4">
           <Alert tone="danger">{versions.error}</Alert>

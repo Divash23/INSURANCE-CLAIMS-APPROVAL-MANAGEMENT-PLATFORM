@@ -170,7 +170,7 @@ export default function EditClaimPage() {
       />
     );
   }
-  if (detail === undefined) return <LoadingBlock label="Loading claim…" />;
+  if (detail === undefined) return <LoadingBlock label="Loading claim…" variant="form" />;
   if (detail === null || !detail.form) {
     return <EmptyState title="This claim cannot be edited" description={detail ? "The claim form version could not be found." : "Claim not found."} />;
   }

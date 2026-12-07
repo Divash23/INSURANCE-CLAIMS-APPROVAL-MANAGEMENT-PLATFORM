@@ -40,7 +40,7 @@ export function VersionsPanel({ formId, reloadKey }: { formId: string; reloadKey
           <Alert tone="danger">{error}</Alert>
         </div>
       )}
-      {!versions && !error && <LoadingBlock />}
+      {!versions && !error && <LoadingBlock label="Loading versions…" rows={3} />}
       {versions && versions.length === 0 && <EmptyState title="Not published yet" description="Publish the draft to make it available to products and customers." />}
       {versions && versions.length > 0 && (
         <ol className="divide-y divide-border">

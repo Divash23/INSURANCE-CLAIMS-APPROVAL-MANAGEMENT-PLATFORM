@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { FilePlus, LayoutTemplate } from "lucide-react";
 import type { InsuranceType } from "@shared/types";
-import { Alert, Button, Checkbox, cn, Field, Input, Modal, Spinner, Textarea } from "@/components/ui";
+import { Alert, Button, Checkbox, cn, Field, Input, Modal, Skeleton, Textarea } from "@/components/ui";
 import { api, ApiError, errorText } from "@/lib/api";
 import { titleCase } from "@/lib/format";
 import { InsuranceTypeSelect } from "./form-settings";
@@ -100,8 +100,13 @@ export function CreateFormModal({ open, onClose, onCreated }: { open: boolean; o
           <div className="grid gap-2 sm:grid-cols-2">
             {option("", "Blank form", "Start with one empty section", <FilePlus className="h-4 w-4" />)}
             {templates === null ? (
-              <div className="flex items-center gap-2 px-3 text-sm text-muted">
-                <Spinner className="h-4 w-4" /> Loading templates…
+              <div role="status" aria-busy="true" className="flex items-center gap-3 rounded-lg border border-border px-3 py-3">
+                <span className="sr-only">Loading templates…</span>
+                <Skeleton className="h-8 w-8 shrink-0 rounded-md" />
+                <span className="flex-1 space-y-1.5">
+                  <Skeleton className="h-3 w-3/4" />
+                  <Skeleton className="h-2.5 w-1/2" />
+                </span>
               </div>
             ) : (
               templates.map((t) => option(t._id, t.name, `${titleCase(t.insuranceType)} template${t.description ? ` · ${t.description}` : ""}`, <LayoutTemplate className="h-4 w-4" />))

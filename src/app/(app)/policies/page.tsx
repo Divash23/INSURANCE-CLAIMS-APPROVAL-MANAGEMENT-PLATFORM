@@ -49,7 +49,7 @@ export default function PoliciesPage() {
         </div>
       )}
       {rows === null ? (
-        <LoadingBlock label="Loading policies…" />
+        <LoadingBlock label="Loading policies…" variant="cards" />
       ) : rows.length === 0 ? (
         <Card>
           <EmptyState title="No policies yet" description="Policies you buy from your insurer will appear here." />

@@ -93,7 +93,7 @@ export default function FormsPage() {
           </div>
         )}
         {rows === null ? (
-          <LoadingBlock />
+          <LoadingBlock label="Loading forms…" variant="table" />
         ) : rows.length === 0 ? (
           <EmptyState
             title={query ? "No forms match your search" : view === "templates" ? "No templates yet" : "No forms yet"}

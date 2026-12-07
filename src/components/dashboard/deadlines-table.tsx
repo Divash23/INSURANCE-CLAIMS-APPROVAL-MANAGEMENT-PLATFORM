@@ -28,12 +28,9 @@ export function DeadlinesTable({ rows, linkable }: { rows: DeadlineRow[]; linkab
           <thead>
             <tr>
               <Th>Claim</Th>
-              <Th>Customer</Th>
-              <Th>Product</Th>
-              <Th>Stage</Th>
-              <Th>Assignee</Th>
+              <Th>Current stage</Th>
               <Th className="text-right">Amount</Th>
-              <Th>Due</Th>
+              <Th className="text-right">Due</Th>
             </tr>
           </thead>
           <tbody>
@@ -41,35 +38,39 @@ export function DeadlinesTable({ rows, linkable }: { rows: DeadlineRow[]; linkab
               const due = row.currentStage?.dueAt;
               const overdue = due ? new Date(due).getTime() < Date.now() : false;
               return (
-                <tr key={row._id} className="hover:bg-surface-2/60">
-                  <Td className="whitespace-nowrap font-medium">
-                    {linkable ? (
-                      <Link href={`/claims/${row._id}`} className="text-primary hover:underline">
-                        {row.claimNumber}
-                      </Link>
-                    ) : (
-                      row.claimNumber
-                    )}
-                    <span className="ml-2 inline-block align-middle">
+                <tr key={row._id}>
+                  <Td className="max-w-[16rem]">
+                    <span className="flex items-center gap-2">
+                      {linkable ? (
+                        <Link href={`/claims/${row._id}`} className="whitespace-nowrap font-medium text-primary hover:underline">
+                          {row.claimNumber}
+                        </Link>
+                      ) : (
+                        <span className="whitespace-nowrap font-medium">{row.claimNumber}</span>
+                      )}
                       <PriorityBadge priority={row.priority} />
                     </span>
+                    <span className="mt-0.5 block truncate text-xs text-muted">
+                      {row.customerName}
+                      {row.product?.name ? ` · ${row.product.name}` : ""}
+                    </span>
                   </Td>
-                  <Td className="whitespace-nowrap">{row.customerName}</Td>
-                  <Td className="whitespace-nowrap text-muted">{row.product?.name ?? "—"}</Td>
-                  <Td className="whitespace-nowrap">{row.currentStage?.name ?? "—"}</Td>
-                  <Td className="whitespace-nowrap text-muted">{row.currentStage ? ROLE_LABELS[row.currentStage.assigneeRole] : "—"}</Td>
+                  <Td className="max-w-[14rem]">
+                    <span className="block truncate">{row.currentStage?.name ?? "—"}</span>
+                    <span className="mt-0.5 block truncate text-xs text-muted">{row.currentStage ? ROLE_LABELS[row.currentStage.assigneeRole] : "—"}</span>
+                  </Td>
                   <Td className="tabular whitespace-nowrap text-right">{money(row.amountRequested, row.currency)}</Td>
-                  <Td className="whitespace-nowrap">
-                    <span className="flex items-center gap-2">
-                      <time dateTime={due} title={dateTime(due)} className={cn("tabular font-medium", overdue ? "text-danger" : "text-warning")}>
-                        {overdue ? `Overdue by ${relative(due).replace(" ago", "")}` : `Due ${relative(due)}`}
-                      </time>
-                      {row.currentStage?.escalated && (
+                  <Td className="text-right">
+                    <time dateTime={due} title={dateTime(due)} className={cn("tabular block whitespace-nowrap font-medium", overdue ? "text-danger" : "text-warning")}>
+                      {overdue ? `Overdue by ${relative(due).replace(" ago", "")}` : `Due ${relative(due)}`}
+                    </time>
+                    {row.currentStage?.escalated && (
+                      <span className="mt-1 inline-flex">
                         <Badge tone="danger">
                           <AlertTriangle className="h-3 w-3" aria-hidden /> Escalated
                         </Badge>
-                      )}
-                    </span>
+                      </span>
+                    )}
                   </Td>
                 </tr>
               );

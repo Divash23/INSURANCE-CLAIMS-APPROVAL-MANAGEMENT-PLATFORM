@@ -50,7 +50,7 @@ export default function DashboardPage() {
       )}
 
       {!data && loading ? (
-        <LoadingBlock label="Loading dashboard…" />
+        <LoadingBlock label="Loading dashboard…" variant="dashboard" />
       ) : data ? (
         <div className={loading ? "space-y-6 opacity-60 transition-opacity" : "space-y-6 transition-opacity"} aria-busy={loading}>
           <StatTiles data={data} currency={currency} />

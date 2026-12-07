@@ -28,7 +28,7 @@ export default function ClaimDetailPage() {
   /** Refetch the claim and the activity feed after any mutation. */
   const refresh = useCallback(() => setVersion((v) => v + 1), []);
 
-  if (!data && loading) return <LoadingBlock label="Loading claim…" />;
+  if (!data && loading) return <LoadingBlock label="Loading claim…" variant="detail" />;
   if (error && !data) {
     return (
       <div className="mx-auto max-w-lg py-10">
