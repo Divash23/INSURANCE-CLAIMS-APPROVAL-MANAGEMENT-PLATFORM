@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FileStack } from "lucide-react";
 import { homeFor } from "@/components/app-shell";
-import { Alert, Button, Field, Input, Select, Skeleton } from "@/components/ui";
+import { AuthLayout } from "@/components/auth-layout";
+import { Alert, Button, Field, Input, PasswordInput, Select, Skeleton } from "@/components/ui";
 import { api, ApiError, errorText } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 
@@ -73,57 +73,51 @@ export default function SignupPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-5 py-10">
-      <div className="w-full max-w-[400px]">
-        <div className="mb-8 flex flex-col items-center text-center">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-white shadow-sm">
-            <FileStack className="h-5 w-5" />
-          </div>
-          <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em]">Create your account</h1>
-          <p className="mt-1.5 text-sm text-muted">File and track your insurance claims online</p>
-        </div>
-
-        <form onSubmit={submit} noValidate className="space-y-4 rounded-xl border border-border bg-surface p-6 shadow-sm">
-          <Field label="Insurance company" htmlFor="organizationId" error={errors.organizationId}>
-            {orgs === null ? (
-              <Skeleton className="h-9 w-full" />
-            ) : (
-              <Select id="organizationId" value={form.organizationId} onChange={set("organizationId")} invalid={Boolean(errors.organizationId)}>
-                <option value="">Select your insurer</option>
-                {orgs.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.name}
-                  </option>
-                ))}
-              </Select>
-            )}
-          </Field>
-          <Field label="Full name" htmlFor="name" error={errors.name}>
-            <Input id="name" autoComplete="name" value={form.name} onChange={set("name")} required minLength={2} invalid={Boolean(errors.name)} />
-          </Field>
-          <Field label="Email" htmlFor="email" error={errors.email}>
-            <Input id="email" type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={set("email")} required invalid={Boolean(errors.email)} />
-          </Field>
-          <Field label="Password" htmlFor="password" error={errors.password} hint="At least 8 characters">
-            <Input id="password" type="password" autoComplete="new-password" value={form.password} onChange={set("password")} required invalid={Boolean(errors.password)} />
-          </Field>
-          <Field label="Confirm password" htmlFor="confirm" error={errors.confirm}>
-            <Input id="confirm" type="password" autoComplete="new-password" value={form.confirm} onChange={set("confirm")} required invalid={Boolean(errors.confirm)} />
-          </Field>
-          {error && <Alert tone="danger">{error}</Alert>}
-          <Button type="submit" className="h-10 w-full" loading={busy}>
-            Create account
-          </Button>
-          <p className="text-center text-xs text-muted">Staff accounts are created by your organization admin.</p>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-muted">
+    <AuthLayout
+      title="Create your account"
+      subtitle="For customers who want to file and track claims online."
+      footer={
+        <>
           Already have an account?{" "}
           <Link href="/login" className="font-medium text-primary hover:underline">
             Sign in
           </Link>
-        </p>
-      </div>
-    </main>
+        </>
+      }
+    >
+      <form onSubmit={submit} noValidate className="space-y-4">
+        <Field label="Insurance company" htmlFor="organizationId" error={errors.organizationId}>
+          {orgs === null ? (
+            <Skeleton className="h-9 w-full" />
+          ) : (
+            <Select id="organizationId" value={form.organizationId} onChange={set("organizationId")} invalid={Boolean(errors.organizationId)}>
+              <option value="">Select your insurer</option>
+              {orgs.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.name}
+                </option>
+              ))}
+            </Select>
+          )}
+        </Field>
+        <Field label="Full name" htmlFor="name" error={errors.name}>
+          <Input id="name" autoComplete="name" value={form.name} onChange={set("name")} required minLength={2} invalid={Boolean(errors.name)} />
+        </Field>
+        <Field label="Email" htmlFor="email" error={errors.email}>
+          <Input id="email" type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={set("email")} required invalid={Boolean(errors.email)} />
+        </Field>
+        <Field label="Password" htmlFor="password" error={errors.password} hint="At least 8 characters">
+          <PasswordInput id="password" autoComplete="new-password" value={form.password} onChange={set("password")} required invalid={Boolean(errors.password)} />
+        </Field>
+        <Field label="Confirm password" htmlFor="confirm" error={errors.confirm}>
+          <PasswordInput id="confirm" autoComplete="new-password" value={form.confirm} onChange={set("confirm")} required invalid={Boolean(errors.confirm)} />
+        </Field>
+        {error && <Alert tone="danger">{error}</Alert>}
+        <Button type="submit" className="h-10 w-full" loading={busy}>
+          Create account
+        </Button>
+        <p className="text-xs text-muted">Staff accounts are created by your organization admin.</p>
+      </form>
+    </AuthLayout>
   );
 }
