@@ -558,7 +558,7 @@ function StepIndicator({ sections, current, onSelect }: { sections: FormSection[
                   i > current && "cursor-default border-border text-muted",
                 )}
               >
-                <span className={cn("flex h-5 w-5 items-center justify-center rounded-full text-[11px]", i === current ? "bg-primary text-primary-fg" : done ? "bg-success text-white" : "bg-surface-2")}>
+                <span className={cn("flex h-5 w-5 items-center justify-center rounded-full text-[11px]", i === current ? "bg-primary text-primary-fg" : done ? "bg-success text-on-solid" : "bg-surface-2")}>
                   {done ? <Check className="h-3 w-3" aria-hidden /> : i + 1}
                 </span>
                 {s.title}

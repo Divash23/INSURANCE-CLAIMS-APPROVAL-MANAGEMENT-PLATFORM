@@ -37,7 +37,7 @@ type StageNode = Node<StageNodeData, "stage">;
 type TerminalNode = Node<TerminalNodeData, "terminal">;
 
 const NODE_WIDTH = 220;
-const GAP_X = 90;
+const GAP_X = 70;
 
 function truncate(text: string, max = 42): string {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
@@ -135,7 +135,7 @@ const edgeLabelProps = {
 function buildGraph(definition: WorkflowDefinition, selected: number, issueCounts: Map<number, number>, sim?: Map<string, StageSimStatus>) {
   const stages = definition.stages;
   const startX = 0;
-  const stageX = (i: number) => 150 + i * (NODE_WIDTH + GAP_X);
+  const stageX = (i: number) => 140 + i * (NODE_WIDTH + GAP_X);
   const approvedX = stageX(stages.length);
   const nodes: Array<StageNode | TerminalNode> = [
     { id: "submitted", type: "terminal", position: { x: startX, y: 50 }, data: { kind: "submitted" }, draggable: false, selectable: false },
@@ -150,7 +150,7 @@ function buildGraph(definition: WorkflowDefinition, selected: number, issueCount
     {
       id: "rejected",
       type: "terminal",
-      position: { x: stages.length ? (stageX(0) + stageX(stages.length - 1)) / 2 + NODE_WIDTH / 2 - 55 : 150, y: 260 },
+      position: { x: stages.length ? (stageX(0) + stageX(stages.length - 1)) / 2 + NODE_WIDTH / 2 - 55 : 140, y: 230 },
       data: { kind: "rejected" },
       draggable: false,
       selectable: false,
@@ -215,14 +215,14 @@ export function WorkflowCanvas({
   const fitKey = definition.stages.length;
 
   return (
-    <div className="h-[340px] w-full sm:h-[400px]" aria-label="Workflow diagram">
+    <div className="h-[320px] w-full sm:h-[360px]" aria-label="Workflow diagram">
       <ReactFlow
         key={fitKey}
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
         fitView
-        fitViewOptions={{ padding: 0.15 }}
+        fitViewOptions={{ padding: 0.06 }}
         minZoom={0.25}
         maxZoom={1.5}
         nodesConnectable={false}

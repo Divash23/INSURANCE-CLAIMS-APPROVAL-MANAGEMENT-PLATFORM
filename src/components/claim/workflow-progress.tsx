@@ -38,13 +38,13 @@ function StepIcon({ state }: { state: StepState }) {
   switch (state) {
     case "done":
       return (
-        <span className={cn(base, "border-success bg-success text-white")}>
+        <span className={cn(base, "border-success bg-success text-on-solid")}>
           <Check className="h-3.5 w-3.5" aria-hidden />
         </span>
       );
     case "rejected":
       return (
-        <span className={cn(base, "border-danger bg-danger text-white")}>
+        <span className={cn(base, "border-danger bg-danger text-on-solid")}>
           <X className="h-3.5 w-3.5" aria-hidden />
         </span>
       );

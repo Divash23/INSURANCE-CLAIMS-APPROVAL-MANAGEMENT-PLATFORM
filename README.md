@@ -84,6 +84,7 @@ Seed contents: 3 organizations, 28 users (all 5 roles), 7 products, 10 forms (in
 | **Bonus:** reusable form templates | ✅ | `isTemplate` forms, "create from template" |
 | **Bonus:** PDF claim export | ✅ | `GET /api/claims/:id/export.pdf` |
 | **Bonus:** CI/CD | ✅ CI | `.github/workflows/ci.yml` (typecheck, tests, build, docker build) |
+| Responsive UI, light + dark theme, accessible charts | ✅ | design tokens in `src/app/globals.css`, shared kit in `src/components/ui`, app shell in `src/components/app-shell.tsx` |
 
 ---
 

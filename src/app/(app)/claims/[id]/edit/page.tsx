@@ -244,7 +244,7 @@ export default function EditClaimPage() {
           </Card>
           <p className="text-xs text-muted">Your answers are saved automatically. You are filling version {form.version} of this form; later changes to the form will not affect this claim.</p>
         </div>
-        <aside className="space-y-4 lg:sticky lg:top-4 lg:self-start">
+        <aside className="space-y-4 lg:sticky lg:top-[4.5rem] lg:self-start">
           <RequiredDocuments required={claim.requiredDocuments} documents={documents} requestedKeys={claim.infoRequest?.documents ?? []} onUpload={uploadRequiredDoc} />
         </aside>
       </div>

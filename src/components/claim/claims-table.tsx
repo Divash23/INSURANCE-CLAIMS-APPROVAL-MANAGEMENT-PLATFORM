@@ -58,7 +58,7 @@ function StageCell({ claim }: { claim: ClaimListItem }) {
         )}
       </p>
       <p className="mt-0.5 flex items-center gap-1.5 text-xs">
-        <time dateTime={stage.dueAt} title={dateTime(stage.dueAt)} className={cn("tabular", overdue ? "font-medium text-danger" : "text-muted")}>
+        <time dateTime={stage.dueAt} title={dateTime(stage.dueAt)} className={cn("tabular whitespace-nowrap", overdue ? "font-medium text-danger" : "text-muted")}>
           {overdue ? `Overdue by ${relative(stage.dueAt).replace(" ago", "")}` : `Due ${relative(stage.dueAt)}`}
         </time>
         {stage.escalated && <Badge tone="danger">Escalated</Badge>}

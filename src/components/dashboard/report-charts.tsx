@@ -24,7 +24,7 @@ export function VolumeChart({ rows, groupBy }: { rows: ReportsData["volume"]; gr
     { label: "Approved", color: CHART_COLORS.success },
     { label: "Rejected", color: CHART_COLORS.danger },
   ];
-  const lineProps = { type: "monotone" as const, strokeWidth: 2, dot: data.length <= 1 ? { r: 4 } : false, activeDot: { r: 4, stroke: CHART_COLORS.surface, strokeWidth: 2 } };
+  const lineProps = { type: "linear" as const, strokeWidth: 2, dot: data.length <= 1 ? { r: 4 } : false, activeDot: { r: 4, stroke: CHART_COLORS.surface, strokeWidth: 2 } };
   return (
     <ChartCard title="Claim volume" description={`Claims submitted per ${PERIOD_LABEL[groupBy]}, with their current outcome`} isEmpty={!data.length} legend={legend} height={280}>
       <ResponsiveContainer width="100%" height="100%">

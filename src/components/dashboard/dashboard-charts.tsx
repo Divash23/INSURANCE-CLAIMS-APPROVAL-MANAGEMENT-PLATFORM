@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { compactMoney, money, STATUS_LABELS, titleCase } from "@/lib/format";
 import { AXIS_PROPS, CHART_COLORS, ChartCard, ChartTooltip, CURSOR_FILL, GRID_PROPS, SrDataTable, STATUS_COLORS } from "./chart-kit";
 import type { DashboardData } from "./types";
@@ -74,22 +74,22 @@ function last30Days(rows: DashboardData["trend"]) {
 }
 
 export function TrendChart({ rows }: { rows: DashboardData["trend"] }) {
-  const data = useMemo(() => last30Days(rows), [rows]);
+  const data = useMemo(() => last30Days(rows).map((r) => ({ ...r, other: Math.max(0, r.submitted - r.approved) })), [rows]);
   const legend = [
-    { label: "Submitted", color: CHART_COLORS.primary },
     { label: "Approved", color: CHART_COLORS.success },
+    { label: "Open or rejected", color: CHART_COLORS.primary },
   ];
   return (
-    <ChartCard title="Last 30 days" description="Claims submitted per day, and how many of those are now approved" isEmpty={!rows.length} emptyText="No claims were submitted in the last 30 days." legend={legend}>
+    <ChartCard title="Submissions, last 30 days" description="Daily submissions by current outcome" isEmpty={!rows.length} emptyText="No claims were submitted in the last 30 days." legend={legend}>
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={{ left: 4, right: 12, top: 4 }}>
+        <BarChart data={data} margin={{ left: 4, right: 12, top: 4 }} barCategoryGap="22%">
           <CartesianGrid {...GRID_PROPS} />
-          <XAxis dataKey="label" {...AXIS_PROPS} minTickGap={24} />
+          <XAxis dataKey="label" {...AXIS_PROPS} minTickGap={28} />
           <YAxis {...AXIS_PROPS} allowDecimals={false} width={32} />
-          <Tooltip cursor={{ stroke: "var(--border)" }} content={<ChartTooltip />} />
-          <Line type="monotone" dataKey="submitted" name="Submitted" stroke={CHART_COLORS.primary} strokeWidth={2} dot={false} activeDot={{ r: 4, stroke: CHART_COLORS.surface, strokeWidth: 2 }} />
-          <Line type="monotone" dataKey="approved" name="Approved" stroke={CHART_COLORS.success} strokeWidth={2} dot={false} activeDot={{ r: 4, stroke: CHART_COLORS.surface, strokeWidth: 2 }} />
-        </LineChart>
+          <Tooltip cursor={CURSOR_FILL} content={<ChartTooltip />} />
+          <Bar dataKey="approved" name="Approved" stackId="day" fill={CHART_COLORS.success} maxBarSize={16} />
+          <Bar dataKey="other" name="Open or rejected" stackId="day" fill={CHART_COLORS.primary} radius={[3, 3, 0, 0]} maxBarSize={16} />
+        </BarChart>
       </ResponsiveContainer>
       <SrDataTable caption="Claims per day, last 30 days" columns={["Date", "Submitted", "Approved"]} rows={data.map((r) => [r.date, r.submitted, r.approved])} />
     </ChartCard>

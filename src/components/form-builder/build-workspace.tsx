@@ -191,7 +191,7 @@ export function BuildWorkspace({ draft, update, meta, onMetaChange, issues, sele
   return (
     <DndContext sensors={sensors} collisionDetection={collision} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
       <div className="grid gap-4 lg:grid-cols-[200px_minmax(0,1fr)_360px]">
-        <aside className="lg:sticky lg:top-4 lg:self-start" aria-label="Field types">
+        <aside className="lg:sticky lg:top-[4.5rem] lg:self-start" aria-label="Field types">
           <FieldPalette onAdd={(type) => addField(type)} />
         </aside>
 
@@ -211,7 +211,7 @@ export function BuildWorkspace({ draft, update, meta, onMetaChange, issues, sele
           />
         </div>
 
-        <aside ref={propertiesRef} aria-label="Properties" className="scroll-mt-4 self-start rounded-lg border border-border bg-surface lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
+        <aside ref={propertiesRef} aria-label="Properties" className="scroll-mt-4 self-start rounded-xl border border-border bg-surface shadow-xs lg:sticky lg:top-[4.5rem] lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto">
           {location ? (
             <FieldProperties
               key={location.field.id}

@@ -1,27 +1,45 @@
 @import "tailwindcss";
 
-/* Design tokens — calm, high-legibility operations UI. Light + dark. */
+/*
+ * Design tokens — calm, high-legibility operations UI. Light + dark.
+ * Surfaces are cool neutrals; the navy sidebar frames the workspace; blue is the single action colour.
+ */
 :root {
-  --bg: #f6f7f9;
+  --bg: #f4f6f9;
   --surface: #ffffff;
-  --surface-2: #f1f3f6;
-  --border: #e2e6ec;
-  --text: #121826;
-  --muted: #5b6577;
+  --surface-2: #f1f4f8;
+  --border: #e1e6ed;
+  --border-strong: #cbd3df;
+  --text: #0f1729;
+  --muted: #586378;
   --primary: #1d4ed8;
+  --primary-hover: #1a43bd;
   --primary-fg: #ffffff;
-  --primary-soft: #e8eefc;
+  --primary-soft: #eaf0fe;
   --success: #15803d;
   --success-soft: #e7f6ec;
   --warning: #b45309;
   --warning-soft: #fdf3e2;
   --danger: #b91c1c;
   --danger-soft: #fdeaea;
+  --on-solid: #ffffff;
   --info: #0e7490;
   --info-soft: #e3f4f8;
   --violet: #6d28d9;
   --violet-soft: #f0eafd;
   --ring: rgba(29, 78, 216, 0.35);
+
+  /* Sidebar / brand panel. --brand is the fixed logo blue, identical in both themes. */
+  --brand: #1d4ed8;
+  --nav-bg: #0b1730;
+  --nav-fg: #e8eef8;
+  --nav-muted: #93a2bd;
+  --nav-hover: rgba(255, 255, 255, 0.06);
+  --nav-active: rgba(122, 162, 255, 0.16);
+  --nav-accent: #8fb1ff;
+  --nav-border: rgba(255, 255, 255, 0.08);
+
+  --shadow-color: 222 47% 11%;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -30,9 +48,11 @@
     --surface: #151b24;
     --surface-2: #1c2430;
     --border: #2a3441;
+    --border-strong: #3a4656;
     --text: #e6ebf2;
-    --muted: #93a0b4;
+    --muted: #97a3b6;
     --primary: #6d9bff;
+    --primary-hover: #86adff;
     --primary-fg: #0b1220;
     --primary-soft: #1b2944;
     --success: #4ade80;
@@ -41,11 +61,23 @@
     --warning-soft: #2e2312;
     --danger: #f87171;
     --danger-soft: #311616;
+    --on-solid: #10141b;
     --info: #22d3ee;
     --info-soft: #10282e;
     --violet: #a78bfa;
     --violet-soft: #231b3a;
-    --ring: rgba(109, 155, 255, 0.4);
+    --ring: rgba(109, 155, 255, 0.45);
+
+    --nav-bg: #0a0e15;
+    --nav-fg: #e6ebf2;
+    --nav-muted: #8592a8;
+    --nav-hover: rgba(255, 255, 255, 0.05);
+    --nav-active: rgba(109, 155, 255, 0.16);
+    --nav-accent: #8fb1ff;
+    --nav-border: rgba(255, 255, 255, 0.07);
+
+    --shadow-color: 220 40% 2%;
+    color-scheme: dark;
   }
 }
 
@@ -54,9 +86,11 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-fg: var(--primary-fg);
   --color-primary-soft: var(--primary-soft);
   --color-success: var(--success);
@@ -65,11 +99,26 @@
   --color-warning-soft: var(--warning-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  --color-on-solid: var(--on-solid);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
   --color-violet: var(--violet);
   --color-violet-soft: var(--violet-soft);
+  --color-brand: var(--brand);
+  --color-nav: var(--nav-bg);
+  --color-nav-fg: var(--nav-fg);
+  --color-nav-muted: var(--nav-muted);
+  --color-nav-hover: var(--nav-hover);
+  --color-nav-active: var(--nav-active);
+  --color-nav-accent: var(--nav-accent);
+  --color-nav-border: var(--nav-border);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Elevation: every shadow has an offset and a soft blur, tinted from the ink colour. */
+  --shadow-xs: 0 1px 2px 0 hsl(var(--shadow-color) / 0.05);
+  --shadow-sm: 0 1px 2px 0 hsl(var(--shadow-color) / 0.05), 0 1px 3px 0 hsl(var(--shadow-color) / 0.05);
+  --shadow-md: 0 4px 10px -2px hsl(var(--shadow-color) / 0.08), 0 2px 4px -2px hsl(var(--shadow-color) / 0.05);
+  --shadow-lg: 0 16px 32px -8px hsl(var(--shadow-color) / 0.18), 0 6px 12px -6px hsl(var(--shadow-color) / 0.08);
 }
 
 html,
@@ -78,9 +127,39 @@ body {
   color: var(--text);
 }
 
+html {
+  scrollbar-color: var(--border-strong) transparent;
+}
+
 body {
   font-family: var(--font-sans);
+  /* Inter: open digits, single-storey l-free alternates for a calmer data read. */
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--primary) 24%, transparent);
+}
+
+input,
+textarea {
+  caret-color: var(--primary);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
 }
 
 *:focus-visible {
@@ -88,6 +167,65 @@ body {
   outline-offset: 2px;
 }
 
+/* Thin, themed scrollbars for inner scroll areas (lists, modals, canvases). */
+* {
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Native select with a drawn chevron so it matches inputs across browsers. */
+.select-chevron {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237b879b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 1rem;
+}
+
+/* One authored motion: overlays settle in with an exponential ease-out. */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-pop-in {
+  animation: pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-fade-in {
+  animation: fade-in 160ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in,
+  .animate-fade-in {
+    animation: none;
+  }
 }

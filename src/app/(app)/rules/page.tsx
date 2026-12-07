@@ -59,7 +59,7 @@ export default function RulesPage() {
             <ol className="divide-y divide-border">
               {rows.map((rule) => (
                 <li key={rule._id} className="flex gap-3 px-4 py-4">
-                  <span className="tabular mt-0.5 shrink-0 rounded bg-surface-2 px-1.5 py-0.5 text-xs font-medium text-muted" title="Order">
+                  <span className="tabular mt-0.5 shrink-0 self-start rounded-md bg-surface-2 px-1.5 py-0.5 text-xs font-medium text-muted ring-1 ring-inset ring-border" title="Evaluation order">
                     #{rule.order}
                   </span>
                   <div className="min-w-0 flex-1 space-y-1.5">
