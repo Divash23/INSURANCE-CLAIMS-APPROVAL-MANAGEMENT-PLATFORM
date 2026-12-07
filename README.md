@@ -87,7 +87,7 @@ Password for every account: `Password@123`
 
 The other organizations follow the same pattern: `admin1@kestrel.test`, `officer1@meridian.test`, `customer1@kestrel.test` and so on.
 
-New customers can also register with **Create an account** on the sign-in page. Staff accounts are created by an Organization Admin under **Users**.
+New customers can also register with **Create an account** on the sign-in page. Staff accounts are created by an Organization Admin under **Users**. A customer files claims against a policy, which the Organization Admin issues under **Policies**.
 
 ## Architecture overview
 
