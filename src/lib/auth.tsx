@@ -14,10 +14,18 @@ export interface Me {
   permissions: string[];
 }
 
+export interface RegisterInput {
+  organizationId: string;
+  name: string;
+  email: string;
+  password: string;
+}
+
 interface AuthState {
   user: Me | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<Me>;
+  register: (input: RegisterInput) => Promise<Me>;
   logout: () => Promise<void>;
   can: (permission: string) => boolean;
   refresh: () => Promise<void>;
@@ -49,6 +57,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return result.user;
   };
 
+  const register = async (input: RegisterInput) => {
+    const result = await api.post<{ user: Me }>("/auth/register", input);
+    setUser(result.user);
+    return result.user;
+  };
+
   const logout = async () => {
     await api.post("/auth/logout");
     setUser(null);
@@ -57,7 +71,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const can = (permission: string) => Boolean(user?.permissions.includes(permission));
 
-  return <AuthContext.Provider value={{ user, loading, login, logout, can, refresh }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, loading, login, register, logout, can, refresh }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth(): AuthState {
