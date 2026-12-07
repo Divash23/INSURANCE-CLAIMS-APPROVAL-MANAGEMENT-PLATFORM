@@ -4,7 +4,7 @@ import path from "node:path";
 import type { Request, Response } from "express";
 import type { z } from "zod";
 import { authUser } from "../middlewares/auth.middleware";
-import { matchesSignature, uploadRoot } from "../middlewares/upload.middleware";
+import { decodeUploadName, matchesSignature, uploadRoot } from "../middlewares/upload.middleware";
 import { ClaimDocument } from "../models/document.model";
 import { FormVersion } from "../models/form.model";
 import { indexFields } from "../../shared/form-engine";
@@ -51,7 +51,7 @@ export async function uploadDocument(req: Request, res: Response) {
       uploadedByName: user.name,
       docType: body.docType,
       fieldKey: body.fieldKey ?? null,
-      originalName: path.basename(file.originalname).slice(0, 200),
+      originalName: path.basename(decodeUploadName(file.originalname)).slice(0, 200),
       storedName: file.filename,
       mimeType: file.mimetype,
       size: file.size,

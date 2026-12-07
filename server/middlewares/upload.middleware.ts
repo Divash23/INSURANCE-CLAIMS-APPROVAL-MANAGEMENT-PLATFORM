@@ -35,6 +35,17 @@ export const documentUpload = multer({
   },
 });
 
+/**
+ * Multer/busboy hand us the multipart filename decoded as latin1, so UTF-8 names come out garbled
+ * (e.g. macOS "Screenshot … 12.06.51 PM.png" uses a narrow no-break space). Re-decode as UTF-8,
+ * and leave the name alone when it already holds non-latin1 characters or isn't valid UTF-8.
+ */
+export function decodeUploadName(name: string): string {
+  if (/[^\u0000-ÿ]/.test(name)) return name;
+  const decoded = Buffer.from(name, "latin1").toString("utf8");
+  return decoded.includes("�") ? name : decoded;
+}
+
 const MAGIC: Array<{ mime: string; bytes: number[] }> = [
   { mime: "application/pdf", bytes: [0x25, 0x50, 0x44, 0x46] },
   { mime: "image/jpeg", bytes: [0xff, 0xd8, 0xff] },

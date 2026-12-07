@@ -101,6 +101,12 @@ describe("document management", () => {
     const ok = await request(app).post(`/api/claims/${id}/documents`).set(auth(t.tokens.customer)).field("docType", "licence").attach("file", PDF, { filename: "licence.pdf", contentType: "application/pdf" });
     expect(ok.status).toBe(201);
     expect(ok.body.data.status).toBe("pending");
+
+    // UTF-8 filenames (macOS screenshots use a narrow no-break space) are stored intact
+    const name = "Screenshot 2026-12-04 at 12.06.51 PM — रसीद.pdf";
+    const utf8 = await request(app).post(`/api/claims/${id}/documents`).set(auth(t.tokens.customer)).attach("file", PDF, { filename: name, contentType: "application/pdf" });
+    expect(utf8.status).toBe(201);
+    expect(utf8.body.data.originalName).toBe(name);
   });
 
   it("only authorized users can download, and staff can verify with comments", async () => {
